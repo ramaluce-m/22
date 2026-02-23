@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAMELLE | راميـل ستادي هاوس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- إضافة أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #432818; /* بني داكن */
+            --secondary-color: #997950; /* ذهبي مطفي */
+            --accent-color: #d4a373; /* لون الرمل */
+            --bg-light: #fdfaf7;
+            --text-dark: #2b1d14;
+            --card-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo', sans-serif; }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        .dark-mode {
+            --bg-light: #1a1a1a;
+            --text-dark: #f5f5f5;
+            --primary-color: #d4a373;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px); z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        .dark-mode nav { background: rgba(26, 26, 26, 0.8); }
+
+        .logo { font-weight: 900; font-size: 1.8rem; color: var(--primary-color); letter-spacing: 2px; }
+        
+        nav .links a {
+            margin: 0 15px; text-decoration: none; color: var(--text-dark);
+            font-weight: 600; transition: var(--transition);
+        }
+        nav .links a:hover { color: var(--secondary-color); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; padding: 20px;
+        }
+        .hero h1 { font-size: 5rem; font-weight: 900; margin-bottom: 10px; letter-spacing: 5px; }
+        .hero p { font-size: 1.5rem; font-weight: 300; opacity: 0.9; }
+
+        /* Sections General Styling */
+        section { padding: 160px 10%; text-align: center; }
+        h2 { font-size: 2.5rem; margin-bottom: 50px; position: relative; display: inline-block; }
+        h2::after {
+            content: ''; position: absolute; bottom: -10px; left: 20%; width: 60%;
+            height: 4px; background: var(--secondary-color); border-radius: 10px;
+        }
+
+        /* Experience / Why Us Cards */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px; margin-top: 50px;
+        }
+
+        .card {
+            background: white; padding: 50px 30px; border-radius: 30px;
+            box-shadow: var(--card-shadow); transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .dark-mode .card { background: #252525; border-color: #333; }
+
+        .card:hover { transform: translateY(-15px); box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+        .card i { font-size: 3rem; color: var(--secondary-color); margin-bottom: 25px; }
+        .card h3 { margin-bottom: 15px; font-size: 1.5rem; }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .menu-item {
+            background: #fff; padding: 30px; border-radius: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: var(--card-shadow); border-right: 5px solid var(--secondary-color);
+        }
+        .dark-mode .menu-item { background: #252525; }
+        .price { font-weight: 700; color: var(--secondary-color); font-size: 1.2rem; }
+
+        /* Buttons */
+        .btn {
+            padding: 15px 40px; background: var(--primary-color); color: white;
+            border: none; border-radius: 50px; cursor: pointer; font-weight: 700;
+            transition: var(--transition); font-size: 1.1rem; margin-top: 30px;
+            text-decoration: none; display: inline-block;
+        }
+        .btn:hover { background: var(--secondary-color); transform: scale(1.05); }
+
+        /* Rating Stars */
+        .stars { margin: 30px 0; }
+        .stars i {
+            font-size: 2.5rem; color: #ddd; cursor: pointer; transition: 0.3s; margin: 0 5px;
+        }
+        .stars i.active { color: #ffcc00; text-shadow: 0 0 15px rgba(255, 204, 0, 0.4); }
+
+        /* Admin Panel */
+        .admin-section {
+            background: #f0ebe3; border-radius: 50px; padding: 80px 5%;
+        }
+        .dark-mode .admin-section { background: #121212; }
+        
+        .login-box {
+            max-width: 400px; margin: 0 auto;
+        }
+        input {
+            width: 100%; padding: 15px 25px; margin: 10px 0;
+            border-radius: 15px; border: 1px solid #ddd; outline: none;
+            background: rgba(255,255,255,0.8);
+        }
+
+        #panel {
+            display: none; margin-top: 50px; background: white; 
+            padding: 40px; border-radius: 30px; box-shadow: var(--card-shadow);
+        }
+        .dark-mode #panel { background: #252525; }
+
+        footer {
+            padding: 60px; background: var(--primary-color); color: white; text-align: center;
+        }
+
+        /* Animations */
+        [data-aos] { opacity: 0; transform: translateY(30px); transition: 1s ease-out; }
+        .visible { opacity: 1; transform: translateY(0); }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">RAMELLE</div>
+    <div class="links">
+        <a href="#about">القصة</a>
+        <a href="#why">المميزات</a>
+        <a href="#menu">المنيو</a>
+        <a href="#rating">التقييم</a>
+    </div>
+    <button onclick="toggleDark()" style="background:none; border:none; cursor:pointer; font-size:1.5rem;">🌓</button>
+</nav>
+
+<header class="hero">
+    <h1 data-aos>RAMELLE</h1>
+    <p data-aos>حيث يلتقي هدوء السلط بإبداعك</p>
+    <a href="#menu" class="btn">اكتشف المنيو</a>
+</header>
+
+<section id="about" data-aos>
+    <h2>قصتنا</h2>
+    <p style="max-width: 800px; margin: 0 auto; font-size: 1.2rem;">
+        راميل ليس مجرد كوفي شوب، بل هو "بيت دراسي" صُمم بعناية في قلب مدينة السلط ليوفر للطلبة والمبدعين المساحة التي يحتاجونها للتركيز بعيداً عن ضجيج المقاهي التقليدية.
+    </p>
+</section>
+
+<section id="why" style="background: #f9f6f2;">
+    <div class="dark-mode-bg">
+        <h2 data-aos>لماذا اختار الطلاب راميل؟</h2>
+        <div class="grid-container">
+            <div class="card" data-aos>
+                <i class="fas fa-wifi"></i>
+                <h3>إنترنت فائق السرعة</h3>
+                <p>اتصال مستقر مخصص للأبحاث واجتماعات الأونلاين بدون انقطاع.</p>
+            </div>
+            <div class="card" data-aos>
+                <i class="fas fa-mug-hot"></i>
+                <h3>بيئة محفزة</h3>
+                <p>تصميم مريح للعين، إضاءة مدروسة، وهدوء تام يضمن أعلى مستويات التركيز.</p>
+            </div>
+            <div class="card" data-aos>
+                <i class="fas fa-couch"></i>
+                <h3>خصوصية تامة</h3>
+                <p>قاعات خاصة للمجموعات ومكاتب فردية توفر لك مساحتك الخاصة.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="menu">
+    <h2 data-aos>قائمة التميز</h2>
+    <div class="menu-grid">
+        <div class="menu-item" data-aos>
+            <span>قهوة مختصة (V60)</span>
+            <span class="price">2.50 JD</span>
+        </div>
+        <div class="menu-item" data-aos>
+            <span>سبانش لاتيه بارد</span>
+            <span class="price">2.75 JD</span>
+        </div>
+        <div class="menu-item" data-aos>
+            <span>حجز مكتب فردي (ساعة)</span>
+            <span class="price">1.50 JD</span>
+        </div>
+        <div class="menu-item" data-aos>
+            <span>كابتشينو كلاسيك</span>
+            <span class="price">2.25 JD</span>
+        </div>
+    </div>
+    <button class="btn" onclick="downloadMenu()">
+        <i class="fas fa-file-pdf"></i> تحميل القائمة كاملة
+    </button>
+</section>
+
+<section id="rating" style="background: var(--secondary-color); color: white;">
+    <h2 style="color: white;">رأيك يهمنا</h2>
+    <p>ساعدنا لنطور تجربتك في راميل</p>
+    <div class="stars" id="starContainer">
+        <i class="fas fa-star" onclick="rate(1)"></i>
+        <i class="fas fa-star" onclick="rate(2)"></i>
+        <i class="fas fa-star" onclick="rate(3)"></i>
+        <i class="fas fa-star" onclick="rate(4)"></i>
+        <i class="fas fa-star" onclick="rate(5)"></i>
+    </div>
+    <p id="rateMsg" style="font-weight: bold;"></p>
+</section>
+
+<section id="admin" class="admin-section">
+    <h2>لوحة الإدارة</h2>
+    <div class="login-box" id="loginBox">
+        <input type="text" id="adminUser" placeholder="اسم المستخدم">
+        <input type="password" id="adminPass" placeholder="كلمة المرور">
+        <button class="btn" onclick="adminLogin()">دخول الإدارة</button>
+        <p id="adminMsg" style="margin-top:10px; color: red;"></p>
+    </div>
+
+    <div id="panel">
+        <h3>إحصائيات التقييم المباشرة</h3>
+        <div style="max-width: 500px; margin: 0 auto;">
+            <canvas id="chart"></canvas>
+        </div>
+        <p id="avg" style="font-size: 1.5rem; margin-top: 20px; font-weight: 800; color: var(--secondary-color);"></p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 RAMELLE Study House - مشروع تخرج بكلية الهندسة</p>
+    <div style="margin-top: 15px; font-size: 1.2rem;">
+        <i class="fab fa-instagram" style="margin: 0 10px;"></i>
+        <i class="fab fa-facebook" style="margin: 0 10px;"></i>
+        <i class="fab fa-whatsapp" style="margin: 0 10px;"></i>
+    </div>
+</footer>
+
+<script>
+    // نظام التقييم
+    let ratings = JSON.parse(localStorage.getItem("ramelle_ratings")) || [5, 4, 5, 5, 3];
+
+    function rate(num) {
+        const stars = document.querySelectorAll(".stars i");
+        stars.forEach((star, index) => {
+            if(index < num) {
+                star.classList.add("active");
+            } else {
+                star.classList.remove("active");
+            }
+        });
+        ratings.push(num);
+        localStorage.setItem("ramelle_ratings", JSON.stringify(ratings));
+        document.getElementById("rateMsg").innerHTML = "شكراً لمساهمتك في تطويرنا! ✨";
+    }
+
+    // الوضع المظلم
+    function toggleDark() {
+        document.body.classList.toggle("dark-mode");
+    }
+
+    // تحميل المنيو
+    function downloadMenu() {
+        alert("جاري تحضير ملف PDF الخاص بـ RAMELLE...");
+        // منطق التحميل الفعلي
+    }
+
+    // لوحة التحكم
+    let myChart;
+    function adminLogin() {
+        const user = document.getElementById("adminUser").value;
+        const pass = document.getElementById("adminPass").value;
+
+        if(user === "admin" && pass === "2026") {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("panel").style.display = "block";
+
+            updateChart();
+        } else {
+            document.getElementById("adminMsg").innerText = "البيانات غير صحيحة!";
+        }
+    }
+
+    function updateChart() {
+        let counts = [0, 0, 0, 0, 0];
+        ratings.forEach(r => counts[r-1]++);
+
+        const ctx = document.getElementById('chart').getContext('2d');
+        if(myChart) myChart.destroy();
+        
+        myChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['1⭐', '2⭐', '3⭐', '4⭐', '5⭐'],
+                datasets: [{
+                    data: counts,
+                    backgroundColor: ['#ff4d4d', '#ffa64d', '#ffdb4d', '#99ff33', '#2eb82e'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        let avg = (ratings.reduce((a, b) => a + b) / ratings.length).toFixed(1);
+        document.getElementById("avg").innerHTML = "متوسط التقييم العام: " + avg + " / 5";
+    }
+
+    // تأثير الظهور عند التمرير (AOS simple implementation)
+    window.addEventListener('scroll', () => {
+        document.querySelectorAll('[data-aos]').forEach(el => {
+            if(el.getBoundingClientRect().top < window.innerHeight - 100) {
+                el.classList.add('visible');
+            }
+        });
+    });
+    
+    // تشغيل الأنيميشن لأول مرة
+    window.dispatchEvent(new Event('scroll'));
+</script>
+
+</body>
+</html>
